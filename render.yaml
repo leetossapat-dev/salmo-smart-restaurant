@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: salmo-smart-restaurant
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_SUPABASE_URL
+        value: https://eptqfnxrnyqizsctnsga.supabase.co
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
