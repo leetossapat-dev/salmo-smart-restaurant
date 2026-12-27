@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ShoppingBag, Plus, Minus, X, Search, Fish, CheckCircle2 } from 'lucide-react'
+import { ShoppingBag, Plus, Minus, X, Search, Fish, CheckCircle2, Calendar } from 'lucide-react'
 import './style.css'
 
 const money = n => new Intl.NumberFormat('th-TH', { maximumFractionDigits: 0 }).format(Number(n || 0))
@@ -64,6 +64,12 @@ function App() {
   const [success, setSuccess] = useState('')
   const [note, setNote] = useState('')
 
+  // Booking state
+  const [showBooking, setShowBooking] = useState(false)
+  const [booking, setBooking] = useState({ date: '', time: '', guests: 2, name: '', phone: '', note: '' })
+  const [bookingSending, setBookingSending] = useState(false)
+  const [bookingSuccess, setBookingSuccess] = useState('')
+
   const visible = useMemo(() => MENU.filter(i =>
     (active === 'all' || i.category === active) &&
     (!search || `${i.name} ${i.description}`.toLowerCase().includes(search.toLowerCase()))
@@ -91,11 +97,27 @@ function App() {
     }, 800)
   }
 
+  const submitBooking = () => {
+    if (!booking.date || !booking.time || !booking.name || !booking.phone) {
+      alert('กรุณากรอกข้อมูลให้ครบ')
+      return
+    }
+    setBookingSending(true)
+    setTimeout(() => {
+      setBookingSuccess(`จองโต๊ะสำเร็จ! ${booking.date} เวลา ${booking.time} (${booking.guests} ท่าน)`)
+      setBooking({ date: '', time: '', guests: 2, name: '', phone: '', note: '' })
+      setBookingSending(false)
+      setShowBooking(false)
+    }, 700)
+  }
+
   return <div className="app">
     <header className="hero">
       <div className="topline">
         <div className="brand"><span className="brand-mark"><Fish size={20}/></span><span>SALMO</span></div>
-        <span className="table-pill">SMART RESTAURANT</span>
+        <button className="table-pill" style={{background:'#173b2c',border:'none',color:'#fff',cursor:'pointer'}} onClick={()=>setShowBooking(true)}>
+          <Calendar size={14} style={{marginRight:4}}/> จองโต๊ะ
+        </button>
       </div>
       <div className="hero-copy">
         <p className="eyebrow">FRESH • PREMIUM • JAPANESE</p>
@@ -138,7 +160,29 @@ function App() {
       <button className="submit" disabled={sending} onClick={submit}>{sending?'กำลังส่ง...':'ยืนยันสั่งอาหาร'}</button>
     </div></div>}
 
+    {/* Booking Modal */}
+    {showBooking && <div className="overlay" onClick={()=>setShowBooking(false)}>
+      <div className="cart-panel" onClick={e=>e.stopPropagation()} style={{maxWidth:420}}>
+        <div className="cart-head"><h2>จองโต๊ะออนไลน์</h2><button onClick={()=>setShowBooking(false)}><X/></button></div>
+        <div style={{display:'flex',flexDirection:'column',gap:12,marginTop:8}}>
+          <input type="date" value={booking.date} onChange={e=>setBooking({...booking,date:e.target.value})} style={{padding:12,border:'1px solid #e0d8cc',borderRadius:10,font:'inherit'}} />
+          <select value={booking.time} onChange={e=>setBooking({...booking,time:e.target.value})} style={{padding:12,border:'1px solid #e0d8cc',borderRadius:10,font:'inherit'}}>
+            <option value="">เลือกเวลา</option>
+            {['11:00','12:00','13:00','17:00','18:00','19:00','20:00'].map(t=><option key={t} value={t}>{t}</option>)}
+          </select>
+          <select value={booking.guests} onChange={e=>setBooking({...booking,guests:Number(e.target.value)})} style={{padding:12,border:'1px solid #e0d8cc',borderRadius:10,font:'inherit'}}>
+            {[1,2,3,4,5,6,7,8].map(n=><option key={n} value={n}>{n} ท่าน</option>)}
+          </select>
+          <input placeholder="ชื่อ-นามสกุล" value={booking.name} onChange={e=>setBooking({...booking,name:e.target.value})} style={{padding:12,border:'1px solid #e0d8cc',borderRadius:10,font:'inherit'}} />
+          <input placeholder="เบอร์โทรศัพท์" value={booking.phone} onChange={e=>setBooking({...booking,phone:e.target.value})} style={{padding:12,border:'1px solid #e0d8cc',borderRadius:10,font:'inherit'}} />
+          <textarea placeholder="หมายเหตุ (ถ้ามี)" value={booking.note} onChange={e=>setBooking({...booking,note:e.target.value})} style={{padding:12,border:'1px solid #e0d8cc',borderRadius:10,font:'inherit',minHeight:70}} />
+          <button className="submit" disabled={bookingSending} onClick={submitBooking}>{bookingSending?'กำลังจอง...':'ยืนยันจองโต๊ะ'}</button>
+        </div>
+      </div>
+    </div>}
+
     {success && <div className="success" onClick={()=>setSuccess('')}><CheckCircle2/> {success} <button onClick={()=>setSuccess('')}><X size={16}/></button></div>}
+    {bookingSuccess && <div className="success" onClick={()=>setBookingSuccess('')}><CheckCircle2/> {bookingSuccess} <button onClick={()=>setBookingSuccess('')}><X size={16}/></button></div>}
   </div>
 }
 
