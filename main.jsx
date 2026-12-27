@@ -4,25 +4,24 @@ import { ShoppingBag, Plus, Minus, X, Search, Fish, CheckCircle2, Calendar } fro
 import './style.css'
 
 const money = n => new Intl.NumberFormat('th-TH', { maximumFractionDigits: 0 }).format(Number(n || 0))
-const heroPhoto = 'https://images.unsplash.com/photo-1553621042-f6e147245754?w=800&q=85'
 
 const MENU = [
   {id:'sal-001',name:'แซลมอนซาชิมิ (100g)',description:'แซลมอนนอร์เวย์สด 100 กรัม',price:159,category:'salmon',image:'https://images.unsplash.com/photo-1579871494447-9811cf80d66b?w=600&q=80'},
   {id:'sal-002',name:'แซลมอนซาชิมิ (200g)',description:'แซลมอนนอร์เวย์สด 200 กรัม',price:299,category:'salmon',image:'https://images.unsplash.com/photo-1553621042-f6e147245754?w=600&q=80'},
   {id:'sal-003',name:'ข้าวหน้าแซลมอน',description:'ข้าวญี่ปุ่นหน้าแซลมอนสด',price:189,category:'salmon',image:'https://images.unsplash.com/photo-1564489563601-c53cfc451e93?w=600&q=80'},
-  {id:'sal-004',name:'ข้าวหน้าแซลมอนเบิร์น',description:'แซลมอนเบิร์นไฟหอม เสิร์ฟพร้อมข้าว',price:199,category:'salmon',image:'https://images.unsplash.com/photo-1617196034183-421b4917c92d?w=600&q=80'},
-  {id:'sal-005',name:'แซลมอนดองซีอิ๊ว',description:'แซลมอนดองซีอิ๊วญี่ปุ่น',price:199,category:'salmon',image:'https://images.unsplash.com/photo-1583623025817-d180a2221d0a?w=600&q=80'},
-  {id:'sal-006',name:'ยำแซลมอน',description:'แซลมอนสดคลุกน้ำยำรสแซ่บ',price:189,category:'salmon',image:'https://images.unsplash.com/photo-1625938145744-e380515399b7?w=600&q=80'},
+  {id:'sal-004',name:'ข้าวหน้าแซลมอนเบิร์น',description:'แซลมอนเบิร์นไฟหอม',price:199,category:'salmon',image:'https://images.unsplash.com/photo-1617196034183-421b4917c92d?w=600&q=80'},
+  {id:'sal-005',name:'แซลมอนดองซีอิ๊ว',description:'แซลมอนดองซีอิ๊ว',price:199,category:'salmon',image:'https://images.unsplash.com/photo-1583623025817-d180a2221d0a?w=600&q=80'},
+  {id:'sal-006',name:'ยำแซลมอน',description:'แซลมอนสดคลุกน้ำยำ',price:189,category:'salmon',image:'https://images.unsplash.com/photo-1625938145744-e380515399b7?w=600&q=80'},
   {id:'chi-001',name:'ไก่คาราอาเกะ',description:'ไก่ทอดสไตล์ญี่ปุ่น',price:99,category:'chicken',image:'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=600&q=80'},
   {id:'chi-002',name:'ข้าวไก่เทอริยากิ',description:'ไก่ย่างซอสเทอริยากิ',price:129,category:'chicken',image:'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600&q=80'},
   {id:'chi-003',name:'ข้าวแกงกะหรี่ไก่ทอด',description:'แกงกะหรี่ญี่ปุ่นกับไก่ทอด',price:139,category:'chicken',image:'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=600&q=80'},
-  {id:'chi-004',name:'ไก่ทอดทงคัตสุ',description:'ไก่ทอดกรอบสไตล์ญี่ปุ่น',price:129,category:'chicken',image:'https://images.unsplash.com/photo-1562967914-608f82629710?w=600&q=80'},
+  {id:'chi-004',name:'ไก่ทอดทงคัตสุ',description:'ไก่ทอดกรอบ',price:129,category:'chicken',image:'https://images.unsplash.com/photo-1562967914-608f82629710?w=600&q=80'},
   {id:'beef-001',name:'ข้าวหน้าเนื้อญี่ปุ่น',description:'ข้าวหน้าเนื้อสไลซ์',price:159,category:'beef',image:'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80'},
   {id:'beef-002',name:'ข้าวหน้าเนื้อยากินิคุ',description:'เนื้อย่างยากินิคุ',price:169,category:'beef',image:'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=600&q=80'},
   {id:'sea-001',name:'กุ้งเทมปุระ',description:'กุ้งชุบแป้งทอด',price:129,category:'seafood',image:'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80'},
   {id:'sea-002',name:'ข้าวหน้ากุ้งเทมปุระ',description:'ข้าวญี่ปุ่นกับกุ้งเทมปุระ',price:149,category:'seafood',image:'https://images.unsplash.com/photo-1617093727343-374698b1b08d?w=600&q=80'},
   {id:'sea-003',name:'ข้าวยำทะเลญี่ปุ่น',description:'ข้าวยำรวมทะเล',price:139,category:'seafood',image:'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=600&q=80'},
-  {id:'sea-004',name:'อุด้งทะเล',description:'อุด้งน้ำซุปญี่ปุ่นรวมทะเล',price:159,category:'seafood',image:'https://images.unsplash.com/photo-1617093727343-374698b1b08d?w=600&q=80'},
+  {id:'sea-004',name:'อุด้งทะเล',description:'อุด้งน้ำซุปรวมทะเล',price:159,category:'seafood',image:'https://images.unsplash.com/photo-1617093727343-374698b1b08d?w=600&q=80'},
   {id:'sea-005',name:'ยำกุ้งสด',description:'กุ้งสดคลุกน้ำยำ',price:149,category:'seafood',image:'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80'},
   {id:'snack-001',name:'ทาโกะยากิ',description:'ทาโกะยากิไส้ปลาหมึก',price:89,category:'snack',image:'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=600&q=80'},
   {id:'snack-002',name:'เกี๊ยวซ่าไก่',description:'เกี๊ยวซ่าไส้ไก่ทอด',price:89,category:'snack',image:'https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=600&q=80'},
@@ -34,11 +33,11 @@ const MENU = [
   {id:'sus-003',name:'แซลมอนโรล (6 คำ)',description:'โรลแซลมอน',price:189,category:'sushi',image:'https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=600&q=80'},
   {id:'sus-004',name:'มากิปูอัด (6 คำ)',description:'มากิไส้ปูอัด',price:79,category:'sushi',image:'https://images.unsplash.com/photo-1617196034183-421b4917c92d?w=600&q=80'},
   {id:'drink-001',name:'ชาเขียว',description:'ชาเขียวร้อน/เย็น',price:49,category:'drink',image:'https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=600&q=80'},
-  {id:'drink-002',name:'มัทฉะลาเต้',description:'มัทฉะลาเต้หอมนุ่ม',price:69,category:'drink',image:'https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?w=600&q=80'},
+  {id:'drink-002',name:'มัทฉะลาเต้',description:'มัทฉะลาเต้',price:69,category:'drink',image:'https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?w=600&q=80'},
   {id:'drink-003',name:'ชาไทย',description:'ชาไทยเย็น',price:45,category:'drink',image:'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80'},
-  {id:'drink-004',name:'ยูซุโซดา',description:'โซดายูซุสดชื่น',price:59,category:'drink',image:'https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=600&q=80'},
+  {id:'drink-004',name:'ยูซุโซดา',description:'โซดายูซุ',price:59,category:'drink',image:'https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=600&q=80'},
   {id:'drink-005',name:'โค๊ก',description:'โค๊กเย็น',price:25,category:'drink',image:'https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=600&q=80'},
-  {id:'des-001',name:'ไอศกรีมมัทฉะ',description:'ไอศกรีมมัทฉะเข้มข้น',price:59,category:'dessert',image:'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=80'},
+  {id:'des-001',name:'ไอศกรีมมัทฉะ',description:'ไอศกรีมมัทฉะ',price:59,category:'dessert',image:'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=80'},
   {id:'des-002',name:'ไอศกรีมช็อกโกแลต',description:'ไอศกรีมช็อกโกแลต',price:59,category:'dessert',image:'https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=600&q=80'},
   {id:'des-003',name:'ไอศกรีมสตรอว์เบอร์รี่',description:'ไอศกรีมสตรอว์เบอร์รี่',price:59,category:'dessert',image:'https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=600&q=80'}
 ]
@@ -63,8 +62,6 @@ function App() {
   const [sending, setSending] = useState(false)
   const [success, setSuccess] = useState('')
   const [note, setNote] = useState('')
-
-  // Booking state
   const [showBooking, setShowBooking] = useState(false)
   const [booking, setBooking] = useState({ date: '', time: '', guests: 2, name: '', phone: '', note: '' })
   const [bookingSending, setBookingSending] = useState(false)
@@ -113,26 +110,42 @@ function App() {
 
   return <div className="app">
     <header className="hero">
-      <div className="topline">
-        <div className="brand"><span className="brand-mark"><Fish size={20}/></span><span>SALMO</span></div>
-        <button className="table-pill" style={{background:'#173b2c',border:'none',color:'#fff',cursor:'pointer'}} onClick={()=>setShowBooking(true)}>
-          <Calendar size={14} style={{marginRight:4}}/> จองโต๊ะ
-        </button>
+      <div className="hero-bg"></div>
+      <nav className="nav">
+        <div className="nav-left">
+          <Fish size={28} color="#4af" />
+          <span className="nav-logo">SALMO</span>
+        </div>
+        <div className="nav-links">
+          <a href="#">Home</a>
+          <a href="#menu">Menu</a>
+          <a href="#">About</a>
+          <a href="#">Promotion</a>
+          <a href="#">Contact</a>
+        </div>
+        <div className="nav-right">
+          <button className="nav-btn" onClick={()=>setShowBooking(true)}><Calendar size={14}/> จองโต๊ะ</button>
+        </div>
+      </nav>
+
+      <div className="hero-content">
+        <div className="hero-kicker">PREMIUM JAPANESE CUISINE</div>
+        <h1 className="hero-title">SALMO</h1>
+        <div className="hero-sub">TASTE THE EXCELLENCE</div>
+        <a href="#menu" className="hero-cta">ดูเมนูทั้งหมด →</a>
       </div>
-      <div className="hero-copy">
-        <p className="eyebrow">FRESH • PREMIUM • JAPANESE</p>
-        <h1>ความสดที่คุณ<br/><em>เลือกได้ทุกคำ</em></h1>
-        <p>เลือกเมนูโปรด แล้วสั่งได้เลย</p>
-      </div>
-      <div className="hero-image">
-        <img src={heroPhoto} alt="SALMO Fresh Salmon" />
+
+      <div className="hero-features">
+        <div>◆ Premium Quality</div>
+        <div>● 100% Halal</div>
+        <div>🛵 Fast Delivery</div>
       </div>
       <div className="wave"></div>
     </header>
 
-    <main>
+    <main id="menu">
       <div className="section-head">
-        <div><span className="eyebrow" style={{color:'#8a7546'}}>OUR MENU</span><h2>เมนูอาหาร</h2></div>
+        <div><span style={{color:'#8a7546',fontSize:11,letterSpacing:2}}>OUR MENU</span><h2>เมนูอาหาร</h2></div>
         <div className="search"><Search size={16}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="ค้นหาเมนู"/></div>
       </div>
       <div className="categories">
@@ -160,7 +173,6 @@ function App() {
       <button className="submit" disabled={sending} onClick={submit}>{sending?'กำลังส่ง...':'ยืนยันสั่งอาหาร'}</button>
     </div></div>}
 
-    {/* Booking Modal */}
     {showBooking && <div className="overlay" onClick={()=>setShowBooking(false)}>
       <div className="cart-panel" onClick={e=>e.stopPropagation()} style={{maxWidth:420}}>
         <div className="cart-head"><h2>จองโต๊ะออนไลน์</h2><button onClick={()=>setShowBooking(false)}><X/></button></div>
