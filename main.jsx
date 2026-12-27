@@ -7,8 +7,8 @@ const money = n => new Intl.NumberFormat('th-TH', { maximumFractionDigits: 0 }).
 const heroPhoto = 'https://images.unsplash.com/photo-1553621042-f6e147245754?w=800&q=85'
 
 const MENU = [
-  {id:'sal-001',name:'แซลมอนซาชิมิ 100g',description:'แซลมอนนอร์เวย์สด 100 กรัม',price:159,category:'salmon',image:'https://images.unsplash.com/photo-1579871494447-9811cf80d66b?w=600&q=80'},
-  {id:'sal-002',name:'แซลมอนซาชิมิ 200g',description:'แซลมอนนอร์เวย์สด 200 กรัม',price:299,category:'salmon',image:'https://images.unsplash.com/photo-1553621042-f6e147245754?w=600&q=80'},
+  {id:'sal-001',name:'แซลมอนซาชิมิ (100g)',description:'แซลมอนนอร์เวย์สด 100 กรัม',price:159,category:'salmon',image:'https://images.unsplash.com/photo-1579871494447-9811cf80d66b?w=600&q=80'},
+  {id:'sal-002',name:'แซลมอนซาชิมิ (200g)',description:'แซลมอนนอร์เวย์สด 200 กรัม',price:299,category:'salmon',image:'https://images.unsplash.com/photo-1553621042-f6e147245754?w=600&q=80'},
   {id:'sal-003',name:'ข้าวหน้าแซลมอน',description:'ข้าวญี่ปุ่นหน้าแซลมอนสด',price:189,category:'salmon',image:'https://images.unsplash.com/photo-1564489563601-c53cfc451e93?w=600&q=80'},
   {id:'sal-004',name:'ข้าวหน้าแซลมอนเบิร์น',description:'แซลมอนเบิร์นไฟหอม เสิร์ฟพร้อมข้าว',price:199,category:'salmon',image:'https://images.unsplash.com/photo-1617196034183-421b4917c92d?w=600&q=80'},
   {id:'sal-005',name:'แซลมอนดองซีอิ๊ว',description:'แซลมอนดองซีอิ๊วญี่ปุ่น',price:199,category:'salmon',image:'https://images.unsplash.com/photo-1583623025817-d180a2221d0a?w=600&q=80'},
@@ -32,15 +32,15 @@ const MENU = [
   {id:'sus-001',name:'ซูชิแซลมอน (2 คำ)',description:'ซูชิแซลมอนสด',price:79,category:'sushi',image:'https://images.unsplash.com/photo-1579871494447-9811cf80d66b?w=600&q=80'},
   {id:'sus-002',name:'ซูชิแซลมอนเบิร์น (2 คำ)',description:'ซูชิแซลมอนเบิร์นไฟ',price:89,category:'sushi',image:'https://images.unsplash.com/photo-1617196034183-421b4917c92d?w=600&q=80'},
   {id:'sus-003',name:'แซลมอนโรล (6 คำ)',description:'โรลแซลมอน',price:189,category:'sushi',image:'https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=600&q=80'},
-  {id:'sus-004',name:'มากิปูอัด (6 คำ)',description:'มากิไส้ปูอัด',price:149,category:'sushi',image:'https://images.unsplash.com/photo-1617196034183-421b4917c92d?w=600&q=80'},
-  {id:'drink-001',name:'ชาเขียว',description:'ชาเขียวร้อน/เย็น',price:45,category:'drink',image:'https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=600&q=80'},
-  {id:'drink-002',name:'มัทฉะลาเต้',description:'มัทฉะลาเต้หอมนุ่ม',price:65,category:'drink',image:'https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?w=600&q=80'},
-  {id:'drink-003',name:'ชาไทย',description:'ชาไทยเย็น',price:55,category:'drink',image:'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80'},
-  {id:'drink-004',name:'ยูซุโซดา',description:'โซดายูซุสดชื่น',price:69,category:'drink',image:'https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=600&q=80'},
-  {id:'drink-005',name:'โค๊ก',description:'โค๊กเย็น',price:35,category:'drink',image:'https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=600&q=80'},
-  {id:'des-001',name:'ไอศกรีมมัทฉะ',description:'ไอศกรีมมัทฉะเข้มข้น',price:69,category:'dessert',image:'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=80'},
-  {id:'des-002',name:'ไอศกรีมช็อกโกแลต',description:'ไอศกรีมช็อกโกแลต',price:69,category:'dessert',image:'https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=600&q=80'},
-  {id:'des-003',name:'ไอศกรีมสตรอว์เบอร์รี่',description:'ไอศกรีมสตรอว์เบอร์รี่',price:69,category:'dessert',image:'https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=600&q=80'}
+  {id:'sus-004',name:'มากิปูอัด (6 คำ)',description:'มากิไส้ปูอัด',price:79,category:'sushi',image:'https://images.unsplash.com/photo-1617196034183-421b4917c92d?w=600&q=80'},
+  {id:'drink-001',name:'ชาเขียว',description:'ชาเขียวร้อน/เย็น',price:49,category:'drink',image:'https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=600&q=80'},
+  {id:'drink-002',name:'มัทฉะลาเต้',description:'มัทฉะลาเต้หอมนุ่ม',price:69,category:'drink',image:'https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?w=600&q=80'},
+  {id:'drink-003',name:'ชาไทย',description:'ชาไทยเย็น',price:45,category:'drink',image:'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80'},
+  {id:'drink-004',name:'ยูซุโซดา',description:'โซดายูซุสดชื่น',price:59,category:'drink',image:'https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=600&q=80'},
+  {id:'drink-005',name:'โค๊ก',description:'โค๊กเย็น',price:25,category:'drink',image:'https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=600&q=80'},
+  {id:'des-001',name:'ไอศกรีมมัทฉะ',description:'ไอศกรีมมัทฉะเข้มข้น',price:59,category:'dessert',image:'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=80'},
+  {id:'des-002',name:'ไอศกรีมช็อกโกแลต',description:'ไอศกรีมช็อกโกแลต',price:59,category:'dessert',image:'https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=600&q=80'},
+  {id:'des-003',name:'ไอศกรีมสตรอว์เบอร์รี่',description:'ไอศกรีมสตรอว์เบอร์รี่',price:59,category:'dessert',image:'https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=600&q=80'}
 ]
 
 const CATEGORIES = [
@@ -49,10 +49,10 @@ const CATEGORIES = [
   {id:'chicken',name:'ไก่'},
   {id:'beef',name:'เนื้อวัว'},
   {id:'seafood',name:'กุ้งและทะเล'},
-  {id:'snack',name:'ของทานเล่น'},
-  {id:'sushi',name:'ซูชิ'},
+  {id:'snack',name:'เมนูกินเล่น'},
+  {id:'sushi',name:'ซูชิ & โรล'},
   {id:'drink',name:'เครื่องดื่ม'},
-  {id:'dessert',name:'ของหวาน'}
+  {id:'dessert',name:'ไอศกรีม'}
 ]
 
 function App() {
