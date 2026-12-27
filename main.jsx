@@ -124,7 +124,8 @@ function App() {
           <a href="#">Contact</a>
         </div>
         <div className="nav-right">
-          <button className="nav-btn" onClick={()=>setShowBooking(true)}><Calendar size={14}/> จองโต๊ะ</button>
+          <button className="nav-btn" onClick={()=>setShowBooking(true)}><Calendar size={14}/></button>
+          <button className="nav-btn" onClick={()=>setShowBooking(true)}><Calendar size={14}/></button>
         </div>
       </nav>
 
@@ -145,16 +146,16 @@ function App() {
 
     <main id="menu">
       <div className="section-head">
-        <div><span style={{color:'#8a7546',fontSize:11,letterSpacing:2}}>OUR MENU</span><h2>เมนูอาหาร</h2></div>
+        <div><span style={{color:'#8a7546',fontSize:11,letterSpacing:2}}></span><h2>เมนูอาหาร</h2></div>
         <div className="search"><Search size={16}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="ค้นหาเมนู"/></div>
       </div>
       <div className="categories">
         {CATEGORIES.map(c=><button key={c.id} className={active===c.id?'active':''} onClick={()=>setActive(c.id)}>{c.name}</button>)}
       </div>
       <div className="menu-grid">
-        {visible.map(item=><article className="food-card" key={item.id}>
+        {visible.map(item=><article className="food-card" key={item.id}
           <div className="food-image"><img src={item.image} alt={item.name} loading="lazy"/></div>
-          <div className="food-info"><h3>{item.name}</h3><p>{item.description}</p><div className="food-bottom"><strong>฿{money(item.price)}</strong><button className="add" onClick={()=>change(item,1)}><Plus size={15}/> เพิ่ม</button></div></div>
+          <div className="food-info"><h3>{item.name}</h3><p>{item.description}</p><div className="food-bottom"><strong>฿{money(item.price)}</strong><button className="add" onClick={()=>change(item,1)}><Plus size={15}/></button></div></div>
           {cart[item.id] && <div className="quantity"><button onClick={()=>change(item,-1)}><Minus size={12}/></button><b>{cart[item.id].qty}</b><button onClick={()=>change(item,1)}><Plus size={12}/></button></div>}
         </article>)}
         {!visible.length && <div className="empty">ไม่พบเมนูที่ค้นหา</div>}
@@ -163,7 +164,7 @@ function App() {
 
     <footer><span>SALMO</span><small>FRESHNESS IN EVERY BITE</small></footer>
 
-    {count>0 && <button className="cart-float" onClick={()=>setShowCart(true)}><span><ShoppingBag size={18}/> ตะกร้าของฉัน · {count} รายการ</span><b>฿{money(total)}</b></button>}
+    {count>0 && <button className="cart-float" onClick={()=>setShowCart(true)}><span><ShoppingBag size={18}/></span><b>฿{money(total)}</b></button>}
 
     {showCart && <div className="overlay" onClick={()=>setShowCart(false)}><div className="cart-panel" onClick={e=>e.stopPropagation()}>
       <div className="cart-head"><h2>รายการที่เลือก</h2><button onClick={()=>setShowCart(false)}><X/></button></div>
