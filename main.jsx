@@ -1,67 +1,77 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ShoppingBag, Plus, Minus, X, Search, Fish, CheckCircle2 } from 'lucide-react'
-import { supabase } from './supabase'
 import './style.css'
 
 const money = n => new Intl.NumberFormat('th-TH', { maximumFractionDigits: 0 }).format(Number(n || 0))
-const fallbackPhoto = 'https://images.unsplash.com/photo-1579871494447-9811cf80d66b?w=900&q=85'
 const heroPhoto = 'https://images.unsplash.com/photo-1553621042-f6e147245754?w=800&q=85'
 
-const categoryIcons = {
-  'แซลมอน': <Fish size={14}/>,
-  'ไก่': '🐔',
-  'เนื้อวัว': '🥩',
-  'กุ้งและทะเล': '🦐',
-}
+const MENU = [
+  {id:'sal-001',name:'แซลมอนซาชิมิ 100g',description:'แซลมอนนอร์เวย์สด 100 กรัม',price:159,category:'salmon',image:'https://images.unsplash.com/photo-1579871494447-9811cf80d66b?w=600&q=80'},
+  {id:'sal-002',name:'แซลมอนซาชิมิ 200g',description:'แซลมอนนอร์เวย์สด 200 กรัม',price:299,category:'salmon',image:'https://images.unsplash.com/photo-1553621042-f6e147245754?w=600&q=80'},
+  {id:'sal-003',name:'ข้าวหน้าแซลมอน',description:'ข้าวญี่ปุ่นหน้าแซลมอนสด',price:189,category:'salmon',image:'https://images.unsplash.com/photo-1564489563601-c53cfc451e93?w=600&q=80'},
+  {id:'sal-004',name:'ข้าวหน้าแซลมอนเบิร์น',description:'แซลมอนเบิร์นไฟหอม เสิร์ฟพร้อมข้าว',price:199,category:'salmon',image:'https://images.unsplash.com/photo-1617196034183-421b4917c92d?w=600&q=80'},
+  {id:'sal-005',name:'แซลมอนดองซีอิ๊ว',description:'แซลมอนดองซีอิ๊วญี่ปุ่น',price:199,category:'salmon',image:'https://images.unsplash.com/photo-1583623025817-d180a2221d0a?w=600&q=80'},
+  {id:'sal-006',name:'ยำแซลมอน',description:'แซลมอนสดคลุกน้ำยำรสแซ่บ',price:189,category:'salmon',image:'https://images.unsplash.com/photo-1625938145744-e380515399b7?w=600&q=80'},
+  {id:'chi-001',name:'ไก่คาราอาเกะ',description:'ไก่ทอดสไตล์ญี่ปุ่น',price:99,category:'chicken',image:'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=600&q=80'},
+  {id:'chi-002',name:'ข้าวไก่เทอริยากิ',description:'ไก่ย่างซอสเทอริยากิ',price:129,category:'chicken',image:'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600&q=80'},
+  {id:'chi-003',name:'ข้าวแกงกะหรี่ไก่ทอด',description:'แกงกะหรี่ญี่ปุ่นกับไก่ทอด',price:139,category:'chicken',image:'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=600&q=80'},
+  {id:'chi-004',name:'ไก่ทอดทงคัตสุ',description:'ไก่ทอดกรอบสไตล์ญี่ปุ่น',price:129,category:'chicken',image:'https://images.unsplash.com/photo-1562967914-608f82629710?w=600&q=80'},
+  {id:'beef-001',name:'ข้าวหน้าเนื้อญี่ปุ่น',description:'ข้าวหน้าเนื้อสไลซ์',price:159,category:'beef',image:'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80'},
+  {id:'beef-002',name:'ข้าวหน้าเนื้อยากินิคุ',description:'เนื้อย่างยากินิคุ',price:169,category:'beef',image:'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=600&q=80'},
+  {id:'sea-001',name:'กุ้งเทมปุระ',description:'กุ้งชุบแป้งทอด',price:129,category:'seafood',image:'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80'},
+  {id:'sea-002',name:'ข้าวหน้ากุ้งเทมปุระ',description:'ข้าวญี่ปุ่นกับกุ้งเทมปุระ',price:149,category:'seafood',image:'https://images.unsplash.com/photo-1617093727343-374698b1b08d?w=600&q=80'},
+  {id:'sea-003',name:'ข้าวยำทะเลญี่ปุ่น',description:'ข้าวยำรวมทะเล',price:139,category:'seafood',image:'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=600&q=80'},
+  {id:'sea-004',name:'อุด้งทะเล',description:'อุด้งน้ำซุปญี่ปุ่นรวมทะเล',price:159,category:'seafood',image:'https://images.unsplash.com/photo-1617093727343-374698b1b08d?w=600&q=80'},
+  {id:'sea-005',name:'ยำกุ้งสด',description:'กุ้งสดคลุกน้ำยำ',price:149,category:'seafood',image:'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80'},
+  {id:'snack-001',name:'ทาโกะยากิ',description:'ทาโกะยากิไส้ปลาหมึก',price:89,category:'snack',image:'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=600&q=80'},
+  {id:'snack-002',name:'เกี๊ยวซ่าไก่',description:'เกี๊ยวซ่าไส้ไก่ทอด',price:89,category:'snack',image:'https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=600&q=80'},
+  {id:'snack-003',name:'เฟรนช์ฟรายส์',description:'มันฝรั่งทอดกรอบ',price:69,category:'snack',image:'https://images.unsplash.com/photo-1576107232684-1279f390859f?w=600&q=80'},
+  {id:'snack-004',name:'สลัดสาหร่าย',description:'สาหร่ายญี่ปุ่นปรุงรส',price:79,category:'snack',image:'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80'},
+  {id:'snack-005',name:'ไข่หวานญี่ปุ่น',description:'ไข่หวานสไตล์ญี่ปุ่น',price:69,category:'snack',image:'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&q=80'},
+  {id:'sus-001',name:'ซูชิแซลมอน (2 คำ)',description:'ซูชิแซลมอนสด',price:79,category:'sushi',image:'https://images.unsplash.com/photo-1579871494447-9811cf80d66b?w=600&q=80'},
+  {id:'sus-002',name:'ซูชิแซลมอนเบิร์น (2 คำ)',description:'ซูชิแซลมอนเบิร์นไฟ',price:89,category:'sushi',image:'https://images.unsplash.com/photo-1617196034183-421b4917c92d?w=600&q=80'},
+  {id:'sus-003',name:'แซลมอนโรล (6 คำ)',description:'โรลแซลมอน',price:189,category:'sushi',image:'https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=600&q=80'},
+  {id:'sus-004',name:'มากิปูอัด (6 คำ)',description:'มากิไส้ปูอัด',price:149,category:'sushi',image:'https://images.unsplash.com/photo-1617196034183-421b4917c92d?w=600&q=80'},
+  {id:'drink-001',name:'ชาเขียว',description:'ชาเขียวร้อน/เย็น',price:45,category:'drink',image:'https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=600&q=80'},
+  {id:'drink-002',name:'มัทฉะลาเต้',description:'มัทฉะลาเต้หอมนุ่ม',price:65,category:'drink',image:'https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?w=600&q=80'},
+  {id:'drink-003',name:'ชาไทย',description:'ชาไทยเย็น',price:55,category:'drink',image:'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80'},
+  {id:'drink-004',name:'ยูซุโซดา',description:'โซดายูซุสดชื่น',price:69,category:'drink',image:'https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=600&q=80'},
+  {id:'drink-005',name:'โค๊ก',description:'โค๊กเย็น',price:35,category:'drink',image:'https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=600&q=80'},
+  {id:'des-001',name:'ไอศกรีมมัทฉะ',description:'ไอศกรีมมัทฉะเข้มข้น',price:69,category:'dessert',image:'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=80'},
+  {id:'des-002',name:'ไอศกรีมช็อกโกแลต',description:'ไอศกรีมช็อกโกแลต',price:69,category:'dessert',image:'https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=600&q=80'},
+  {id:'des-003',name:'ไอศกรีมสตรอว์เบอร์รี่',description:'ไอศกรีมสตรอว์เบอร์รี่',price:69,category:'dessert',image:'https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=600&q=80'}
+]
+
+const CATEGORIES = [
+  {id:'all',name:'ทั้งหมด'},
+  {id:'salmon',name:'แซลมอน'},
+  {id:'chicken',name:'ไก่'},
+  {id:'beef',name:'เนื้อวัว'},
+  {id:'seafood',name:'กุ้งและทะเล'},
+  {id:'snack',name:'ของทานเล่น'},
+  {id:'sushi',name:'ซูชิ'},
+  {id:'drink',name:'เครื่องดื่ม'},
+  {id:'dessert',name:'ของหวาน'}
+]
 
 function App() {
-  const [categories, setCategories] = useState([])
-  const [items, setItems] = useState([])
   const [active, setActive] = useState('all')
   const [cart, setCart] = useState({})
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
   const [search, setSearch] = useState('')
   const [showCart, setShowCart] = useState(false)
   const [sending, setSending] = useState(false)
   const [success, setSuccess] = useState('')
-  const [table, setTable] = useState(null)
   const [note, setNote] = useState('')
 
-  useEffect(() => {
-    const load = async () => {
-      if (!supabase) {
-        setError('ยังไม่ได้ตั้งค่า Supabase กรุณากำหนดค่า Environment Variables ก่อน')
-        setLoading(false); return
-      }
-      const params = new URLSearchParams(location.search)
-      const tableNo = Number(params.get('table'))
-      const token = params.get('token')
-      let tableQuery = supabase.from('dining_tables').select('id,table_number,qr_token').eq('is_active', true)
-      if (token) tableQuery = tableQuery.eq('qr_token', token)
-      else if (tableNo) tableQuery = tableQuery.eq('table_number', tableNo)
-      const [c, m, t] = await Promise.all([
-        supabase.from('menu_categories').select('id,name,sort_order').eq('is_active', true).order('sort_order'),
-        supabase.from('menu_items').select('id,category_id,name,description,price,image_url,is_available,is_recommended,sort_order').eq('is_available', true).order('sort_order'),
-        token || tableNo ? tableQuery.maybeSingle() : Promise.resolve({ data: null, error: null })
-      ])
-      if (c.error || m.error || t.error) setError([c.error?.message,m.error?.message,t.error?.message].filter(Boolean).join(' · '))
-      setCategories(c.data || [])
-      setItems(m.data || [])
-      setTable(t.data || null)
-      setLoading(false)
-    }
-    load()
-  }, [])
-
-  const visible = useMemo(() => items.filter(i =>
-    (active === 'all' || i.category_id === active) &&
-    (!search || `${i.name} ${i.description || ''}`.toLowerCase().includes(search.toLowerCase()))
-  ), [items, active, search])
+  const visible = useMemo(() => MENU.filter(i =>
+    (active === 'all' || i.category === active) &&
+    (!search || `${i.name} ${i.description}`.toLowerCase().includes(search.toLowerCase()))
+  ), [active, search])
 
   const count = Object.values(cart).reduce((a, b) => a + b.qty, 0)
   const total = Object.values(cart).reduce((a, b) => a + b.qty * Number(b.item.price), 0)
+
   const change = (item, delta) => setCart(old => {
     const next = { ...old }, qty = (next[item.id]?.qty || 0) + delta
     if (qty <= 0) delete next[item.id]
@@ -69,32 +79,23 @@ function App() {
     return next
   })
 
-  const submit = async () => {
-    if (!supabase || !table || !count) return
-    setSending(true); setError('')
-    const { data: order, error: orderError } = await supabase.from('orders').insert({
-      table_id: table.id, table_number: table.table_number, status: 'pending',
-      subtotal: total, notes: note || null
-    }).select('id,order_number').single()
-    if (orderError) { setError(`ส่งออเดอร์ไม่สำเร็จ: ${orderError.message}`); setSending(false); return }
-    const rows = Object.values(cart).map(({item,qty}) => ({
-      order_id: order.id, menu_item_id: item.id, item_name: item.name,
-      unit_price: item.price, quantity: qty, line_total: Number(item.price) * qty
-    }))
-    const { error: linesError } = await supabase.from('order_items').insert(rows)
-    if (linesError) {
-      setError(`สร้างออเดอร์แล้ว แต่บันทึกรายการอาหารไม่สำเร็จ กรุณาแจ้งพนักงาน (${linesError.message})`)
-      setSending(false); return
-    }
-    setSuccess(`รับออเดอร์แล้ว${order.order_number ? ` #${order.order_number}` : ''}`)
-    setCart({}); setNote(''); setSending(false); setShowCart(false)
+  const submit = () => {
+    if (!count) return
+    setSending(true)
+    setTimeout(() => {
+      setSuccess(`รับออเดอร์แล้ว #ตาะ${Math.floor(Math.random()*9000+1000)}`)
+      setCart({})
+      setNote('')
+      setSending(false)
+      setShowCart(false)
+    }, 800)
   }
 
   return <div className="app">
     <header className="hero">
       <div className="topline">
         <div className="brand"><span className="brand-mark"><Fish size={20}/></span><span>SALMO</span></div>
-        <span className="table-pill">{table ? `โต๊ะ ${table.table_number}` : 'SMART RESTAURANT'}</span>
+        <span className="table-pill">SMART RESTAURANT</span>
       </div>
       <div className="hero-copy">
         <p className="eyebrow">FRESH • PREMIUM • JAPANESE</p>
@@ -113,18 +114,16 @@ function App() {
         <div className="search"><Search size={16}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="ค้นหาเมนู"/></div>
       </div>
       <div className="categories">
-        <button className={active==='all'?'active':''} onClick={()=>setActive('all')}>ทั้งหมด</button>
-        {categories.map(c=><button key={c.id} className={active===c.id?'active':''} onClick={()=>setActive(c.id)}>{categoryIcons[c.name] || '🍜'} {c.name}</button>)}
+        {CATEGORIES.map(c=><button key={c.id} className={active===c.id?'active':''} onClick={()=>setActive(c.id)}>{c.name}</button>)}
       </div>
-      {error && <div className="notice">{error}</div>}
-      {loading ? <div className="loading">กำลังโหลดเมนู...</div> : <div className="menu-grid">
+      <div className="menu-grid">
         {visible.map(item=><article className="food-card" key={item.id}>
-          <div className="food-image"><img src={item.image_url || fallbackPhoto} alt={item.name} loading="lazy"/>{item.is_recommended && <span className="recommend">แนะนำ</span>}</div>
-          <div className="food-info"><h3>{item.name}</h3><p>{item.description || 'รสชาติอร่อย สดใหม่ พร้อมเสิร์ฟ'}</p><div className="food-bottom"><strong>฿{money(item.price)}</strong><button className="add" onClick={()=>change(item,1)}><Plus size={15}/> เพิ่ม</button></div></div>
+          <div className="food-image"><img src={item.image} alt={item.name} loading="lazy"/></div>
+          <div className="food-info"><h3>{item.name}</h3><p>{item.description}</p><div className="food-bottom"><strong>฿{money(item.price)}</strong><button className="add" onClick={()=>change(item,1)}><Plus size={15}/> เพิ่ม</button></div></div>
           {cart[item.id] && <div className="quantity"><button onClick={()=>change(item,-1)}><Minus size={12}/></button><b>{cart[item.id].qty}</b><button onClick={()=>change(item,1)}><Plus size={12}/></button></div>}
         </article>)}
         {!visible.length && <div className="empty">ไม่พบเมนูที่ค้นหา</div>}
-      </div>}
+      </div>
     </main>
 
     <footer><span>SALMO</span><small>FRESHNESS IN EVERY BITE</small></footer>
@@ -134,10 +133,9 @@ function App() {
     {showCart && <div className="overlay" onClick={()=>setShowCart(false)}><div className="cart-panel" onClick={e=>e.stopPropagation()}>
       <div className="cart-head"><h2>รายการที่เลือก</h2><button onClick={()=>setShowCart(false)}><X/></button></div>
       {Object.values(cart).map(({item,qty})=><div className="cart-line" key={item.id}><div><b>{item.name}</b><small>฿{money(item.price)} × {qty}</small></div><div className="stepper"><button onClick={()=>change(item,-1)}><Minus size={14}/></button>{qty}<button onClick={()=>change(item,1)}><Plus size={14}/></button></div></div>)}
-      <textarea value={note} onChange={e=>setNote(e.target.value)} placeholder="หมายเหตุเพิ่มเติม (ถ้ามี)"/>
-      {!table && <p className="notice">กรุณาเข้าผ่าน QR Code ประจำโต๊ะก่อนส่งออเดอร์</p>}
+      <textarea value={note} onChange={e=>setNote(e.target.value)} placeholder="หมายเหตุเพิ่ม (ถ้ามี)"/>
       <div className="total-line"><span>ยอดรวม</span><b>฿{money(total)}</b></div>
-      <button className="submit" disabled={!table || sending} onClick={submit}>{sending?'กำลังส่ง...':'ยืนยันสั่งอาหาร'}</button>
+      <button className="submit" disabled={sending} onClick={submit}>{sending?'กำลังส่ง...':'ยืนยันสั่งอาหาร'}</button>
     </div></div>}
 
     {success && <div className="success" onClick={()=>setSuccess('')}><CheckCircle2/> {success} <button onClick={()=>setSuccess('')}><X size={16}/></button></div>}
