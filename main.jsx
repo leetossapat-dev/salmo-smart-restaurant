@@ -6,6 +6,14 @@ import './style.css'
 
 const money = n => new Intl.NumberFormat('th-TH', { maximumFractionDigits: 0 }).format(Number(n || 0))
 const fallbackPhoto = 'https://images.unsplash.com/photo-1579871494447-9811cf80d66b?w=900&q=85'
+const heroPhoto = 'https://images.unsplash.com/photo-1553621042-f6e147245754?w=800&q=85'
+
+const categoryIcons = {
+  'แซลมอน': <Fish size={14}/>,
+  'ไก่': '🐔',
+  'เนื้อวัว': '🥩',
+  'กุ้งและทะเล': '🦐',
+}
 
 function App() {
   const [categories, setCategories] = useState([])
@@ -84,28 +92,45 @@ function App() {
 
   return <div className="app">
     <header className="hero">
-      <div className="topline"><div className="brand"><span className="brand-mark"><Fish size={22}/></span><span>SALMO</span></div><span className="table-pill">{table ? `โต๊ะ ${table.table_number}` : 'SMART RESTAURANT'}</span></div>
-      <div className="hero-copy"><p className="eyebrow">FRESH • PREMIUM • JAPANESE</p><h1>ความสดที่คุณ<br/><em>เลือกได้ทุกคำ</em></h1><p>เลือกเมนูโปรด แล้วสั่งได้เลย</p></div>
-      <div className="hero-glow"></div>
+      <div className="topline">
+        <div className="brand"><span className="brand-mark"><Fish size={20}/></span><span>SALMO</span></div>
+        <span className="table-pill">{table ? `โต๊ะ ${table.table_number}` : 'SMART RESTAURANT'}</span>
+      </div>
+      <div className="hero-copy">
+        <p className="eyebrow">FRESH • PREMIUM • JAPANESE</p>
+        <h1>ความสดที่คุณ<br/><em>เลือกได้ทุกคำ</em></h1>
+        <p>เลือกเมนูโปรด แล้วสั่งได้เลย</p>
+      </div>
+      <div className="hero-image">
+        <img src={heroPhoto} alt="SALMO Fresh Salmon" />
+      </div>
+      <div className="wave"></div>
     </header>
+
     <main>
-      <div className="section-head"><div><span className="eyebrow dark">OUR MENU</span><h2>เมนูอาหาร</h2></div><div className="search"><Search size={17}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="ค้นหาเมนู"/></div></div>
+      <div className="section-head">
+        <div><span className="eyebrow" style={{color:'#8a7546'}}>OUR MENU</span><h2>เมนูอาหาร</h2></div>
+        <div className="search"><Search size={16}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="ค้นหาเมนู"/></div>
+      </div>
       <div className="categories">
         <button className={active==='all'?'active':''} onClick={()=>setActive('all')}>ทั้งหมด</button>
-        {categories.map(c=><button key={c.id} className={active===c.id?'active':''} onClick={()=>setActive(c.id)}>{c.name}</button>)}
+        {categories.map(c=><button key={c.id} className={active===c.id?'active':''} onClick={()=>setActive(c.id)}>{categoryIcons[c.name] || '🍜'} {c.name}</button>)}
       </div>
       {error && <div className="notice">{error}</div>}
       {loading ? <div className="loading">กำลังโหลดเมนู...</div> : <div className="menu-grid">
         {visible.map(item=><article className="food-card" key={item.id}>
           <div className="food-image"><img src={item.image_url || fallbackPhoto} alt={item.name} loading="lazy"/>{item.is_recommended && <span className="recommend">แนะนำ</span>}</div>
-          <div className="food-info"><h3>{item.name}</h3><p>{item.description || 'รสชาติอร่อย สดใหม่ พร้อมเสิร์ฟ'}</p><div className="food-bottom"><strong>฿{money(item.price)}</strong><button className="add" onClick={()=>change(item,1)}><Plus size={16}/> เพิ่ม</button></div></div>
-          {cart[item.id] && <div className="quantity"><button onClick={()=>change(item,-1)}><Minus size={13}/></button><b>{cart[item.id].qty}</b><button onClick={()=>change(item,1)}><Plus size={13}/></button></div>}
+          <div className="food-info"><h3>{item.name}</h3><p>{item.description || 'รสชาติอร่อย สดใหม่ พร้อมเสิร์ฟ'}</p><div className="food-bottom"><strong>฿{money(item.price)}</strong><button className="add" onClick={()=>change(item,1)}><Plus size={15}/> เพิ่ม</button></div></div>
+          {cart[item.id] && <div className="quantity"><button onClick={()=>change(item,-1)}><Minus size={12}/></button><b>{cart[item.id].qty}</b><button onClick={()=>change(item,1)}><Plus size={12}/></button></div>}
         </article>)}
         {!visible.length && <div className="empty">ไม่พบเมนูที่ค้นหา</div>}
       </div>}
     </main>
+
     <footer><span>SALMO</span><small>FRESHNESS IN EVERY BITE</small></footer>
-    {count>0 && <button className="cart-float" onClick={()=>setShowCart(true)}><span><ShoppingBag size={19}/> ตะกร้าของฉัน · {count} รายการ</span><b>฿{money(total)}</b></button>}
+
+    {count>0 && <button className="cart-float" onClick={()=>setShowCart(true)}><span><ShoppingBag size={18}/> ตะกร้าของฉัน · {count} รายการ</span><b>฿{money(total)}</b></button>}
+
     {showCart && <div className="overlay" onClick={()=>setShowCart(false)}><div className="cart-panel" onClick={e=>e.stopPropagation()}>
       <div className="cart-head"><h2>รายการที่เลือก</h2><button onClick={()=>setShowCart(false)}><X/></button></div>
       {Object.values(cart).map(({item,qty})=><div className="cart-line" key={item.id}><div><b>{item.name}</b><small>฿{money(item.price)} × {qty}</small></div><div className="stepper"><button onClick={()=>change(item,-1)}><Minus size={14}/></button>{qty}<button onClick={()=>change(item,1)}><Plus size={14}/></button></div></div>)}
@@ -114,6 +139,7 @@ function App() {
       <div className="total-line"><span>ยอดรวม</span><b>฿{money(total)}</b></div>
       <button className="submit" disabled={!table || sending} onClick={submit}>{sending?'กำลังส่ง...':'ยืนยันสั่งอาหาร'}</button>
     </div></div>}
+
     {success && <div className="success" onClick={()=>setSuccess('')}><CheckCircle2/> {success} <button onClick={()=>setSuccess('')}><X size={16}/></button></div>}
   </div>
 }
